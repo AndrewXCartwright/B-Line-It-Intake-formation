@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wyoming DAO LLC Formation | B-LINE-IT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 48px;
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #888;
+            font-size: 18px;
+        }
+        
+        .form-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            color: #00d4ff;
+            font-size: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        label {
+            display: block;
+            color: #ccc;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        label span.required {
+            color: #ff6b6b;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #00d4ff;
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+        
+        input::placeholder, textarea::placeholder {
+            color: #666;
+        }
+        
+        select option {
+            background: #1a1a2e;
+            color: #fff;
+        }
+        
+        .token-preview {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .token-preview h3 {
+            color: #00d4ff;
+            margin-bottom: 15px;
+        }
+        
+        .preview-row {
+            display: flex;
+            justify-content: space-between;
+            color: #ccc;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .preview-row:last-child {
+            border-bottom: none;
+        }
+        
+        .preview-value {
+            color: #00d4ff;
+            font-weight: bold;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .loading.active {
+            display: block;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(0, 212, 255, 0.2);
+            border-top-color: #00d4ff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .loading p {
+            color: #ccc;
+        }
+        
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .success-message.active {
+            display: block;
+        }
+        
+        .success-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        
+        .success-message h2 {
+            color: #00ff88;
+            margin-bottom: 15px;
+        }
+        
+        .success-message p {
+            color: #ccc;
+            margin-bottom: 10px;
+        }
+        
+        .error-message {
+            background: rgba(255, 107, 107, 0.1);
+            border: 1px solid #ff6b6b;
+            border-radius: 10px;
+            padding: 15px;
+            color: #ff6b6b;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .error-message.active {
+            display: block;
+        }
+        
+        .info-box {
+            background: rgba(123, 44, 191, 0.1);
+            border: 1px solid rgba(123, 44, 191, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 10px;
+            color: #b388ff;
+            font-size: 13px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .footer a {
+            color: #00d4ff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>B-LINE-IT</h1>
+            <p>Wyoming DAO LLC Formation for Real Estate Tokenization</p>
+        </div>
+        
+        <div class="form-container">
+            <form id="daoForm">
+                <!-- DAO Information -->
+                <div class="section">
+                    <h2 class="section-title">🏛️ DAO Information</h2>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label>DAO Name <span class="required">*</span></label>
+                            <input type="text" name="dao_name" id="dao_name" placeholder="e.g., 123 Main Street Property" required>
+                            <div class="info-box">This will become "[Your Name] DAO LLC" when filed with Wyoming</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property Information -->
+                <div class="section">
+                    <h2 class="section-title">🏠 Property Information</h2>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label>Property Address <span class="required">*</span></label>
+                            <input type="text" name="property_address" id="property_address" placeholder="Full property address" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Property Value (USD) <span class="required">*</span></label>
+                            <input type="number" name="property_value" id="property_value" placeholder="e.g., 500000" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Blockchain Network</label>
+                            <select name="blockchain_network" id="blockchain_network">
+                                <option value="ethereum">Ethereum</option>
+                                <option value="polygon">Polygon</option>
+                                <option value="base">Base</option>
+                                <option value="arbitrum">Arbitrum</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Token Information -->
+                <div class="section">
+                    <h2 class="section-title">🪙 Token Information</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Token Symbol <span class="required">*</span></label>
+                            <input type="text" name="token_symbol" id="token_symbol" placeholder="e.g., MAIN123" maxlength="10" required style="text-transform: uppercase;">
+                        </div>
+                        <div class="form-group">
+                            <label>Total Token Supply <span class="required">*</span></label>
+                            <input type="number" name="total_tokens" id="total_tokens" placeholder="e.g., 1000000" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Minimum Investment (USD) <span class="required">*</span></label>
+                            <input type="number" name="minimum_investment" id="minimum_investment" placeholder="e.g., 1000" required>
+                        </div>
+                    </div>
+                    
+                    <div class="token-preview" id="tokenPreview">
+                        <h3>📊 Token Economics Preview</h3>
+                        <div class="preview-row">
+                            <span>Price per Token:</span>
+                            <span class="preview-value" id="previewPrice">$0.00</span>
+                        </div>
+                        <div class="preview-row">
+                            <span>Minimum Tokens:</span>
+                            <span class="preview-value" id="previewMinTokens">0</span>
+                        </div>
+                        <div class="preview-row">
+                            <span>Max Investors (if min):</span>
+                            <span class="preview-value" id="previewMaxInvestors">0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Organizer Information -->
+                <div class="section">
+                    <h2 class="section-title">👤 Organizer Information</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Full Legal Name <span class="required">*</span></label>
+                            <input type="text" name="organizer_name" id="organizer_name" placeholder="Your full legal name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address <span class="required">*</span></label>
+                            <input type="email" name="organizer_email" id="organizer_email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Ethereum Wallet Address <span class="required">*</span></label>
+                            <input type="text" name="organizer_wallet" id="organizer_wallet" placeholder="0x..." pattern="^0x[a-fA-F0-9]{40}$" required>
+                            <div class="info-box">This wallet will be the initial admin of the DAO smart contract</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Registered Agent -->
+                <div class="section">
+                    <h2 class="section-title">📋 Registered Agent</h2>
+                    <div class="form-group">
+                        <label>Registered Agent Name</label>
+                        <input type="text" name="registered_agent" id="registered_agent" placeholder="Wyoming Registered Agent Services (default)">
+                        <div class="info-box">Leave blank to use default. Required for Wyoming LLC formation.</div>
+                    </div>
+                </div>
+                
+                <div class="error-message" id="errorMessage"></div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    🚀 Generate Formation Package
+                </button>
+            </form>
+            
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Generating your DAO LLC formation documents...</p>
+                <p style="font-size: 12px; margin-top: 10px;">Creating Articles of Organization, Operating Agreement, Smart Contract Spec & Filing Checklist</p>
+            </div>
+            
+            <div class="success-message" id="successMessage">
+                <div class="success-icon">🎉</div>
+                <h2>Formation Package Generated!</h2>
+                <p>Your Wyoming DAO LLC documents have been created and sent to your email.</p>
+                <p id="packageId" style="color: #00d4ff; font-family: monospace;"></p>
+                <div style="margin-top: 30px; text-align: left; background: rgba(0,0,0,0.2); padding: 20px; border-radius: 10px;">
+                    <h3 style="color: #00d4ff; margin-bottom: 15px;">📎 Documents Sent:</h3>
+                    <ul style="color: #ccc; line-height: 2;">
+                        <li>Articles of Organization (PDF)</li>
+                        <li>Operating Agreement (PDF)</li>
+                        <li>Smart Contract Specification (PDF)</li>
+                        <li>Filing Checklist with Costs (PDF)</li>
+                    </ul>
+                </div>
+                <button onclick="location.reload()" class="submit-btn" style="margin-top: 30px;">
+                    ➕ Create Another DAO LLC
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Powered by <a href="https://blineit.io">B-LINE-IT</a> / The Origin Ecosystem</p>
+            <p style="margin-top: 5px;">Wyoming DAO LLC Statute: W.S. 17-31-101 through 17-31-116</p>
+        </div>
+    </div>
+    
+    <script>
+        // Token preview calculation
+        function updatePreview() {
+            const propertyValue = parseFloat(document.getElementById('property_value').value) || 0;
+            const totalTokens = parseFloat(document.getElementById('total_tokens').value) || 1;
+            const minInvestment = parseFloat(document.getElementById('minimum_investment').value) || 0;
+            
+            const pricePerToken = propertyValue / totalTokens;
+            const minTokens = minInvestment / pricePerToken;
+            const maxInvestors = totalTokens / minTokens;
+            
+            document.getElementById('previewPrice').textContent = '$' + pricePerToken.toFixed(2);
+            document.getElementById('previewMinTokens').textContent = Math.ceil(minTokens).toLocaleString();
+            document.getElementById('previewMaxInvestors').textContent = Math.floor(maxInvestors).toLocaleString();
+        }
+        
+        document.getElementById('property_value').addEventListener('input', updatePreview);
+        document.getElementById('total_tokens').addEventListener('input', updatePreview);
+        document.getElementById('minimum_investment').addEventListener('input', updatePreview);
+        
+        // Token symbol uppercase
+        document.getElementById('token_symbol').addEventListener('input', function(e) {
+            e.target.value = e.target.value.toUpperCase();
+        });
+        
+        // Form submission
+        document.getElementById('daoForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const submitBtn = document.getElementById('submitBtn');
+            const loading = document.getElementById('loading');
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Hide previous messages
+            errorMessage.classList.remove('active');
+            successMessage.classList.remove('active');
+            
+            // Show loading
+            form.style.display = 'none';
+            loading.classList.add('active');
+            
+            // Gather form data
+            const formData = {
+                dao_name: form.dao_name.value,
+                property_address: form.property_address.value,
+                property_value: form.property_value.value,
+                token_symbol: form.token_symbol.value.toUpperCase(),
+                total_tokens: form.total_tokens.value,
+                minimum_investment: form.minimum_investment.value,
+                organizer_name: form.organizer_name.value,
+                organizer_email: form.organizer_email.value,
+                organizer_wallet: form.organizer_wallet.value,
+                registered_agent: form.registered_agent.value || 'Wyoming Registered Agent Services',
+                blockchain_network: form.blockchain_network.value
+            };
+            
+            try {
+                const response = await fetch('https://cartwright.app.n8n.cloud/webhook/dao-formation-intake', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                loading.classList.remove('active');
+                
+                if (response.ok && result.success) {
+                    document.getElementById('packageId').textContent = 'Package ID: ' + result.package_id;
+                    successMessage.classList.add('active');
+                } else {
+                    form.style.display = 'block';
+                    errorMessage.textContent = result.error || 'An error occurred. Please try again.';
+                    errorMessage.classList.add('active');
+                }
+            } catch (error) {
+                loading.classList.remove('active');
+                form.style.display = 'block';
+                errorMessage.textContent = 'Connection error. Please check your internet and try again.';
+                errorMessage.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
